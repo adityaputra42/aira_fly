@@ -251,261 +251,258 @@ class _PassengerInformationDialogState extends State<PassengerInformationDialog>
   Widget build(BuildContext context) {
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: context.h(0.85)),
-        child: CardGeneral(
-          margin: EdgeInsets.zero,
-          padding: EdgeInsets.all(16),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(widget.label, style: AppFont.medium16),
-                          widget.height(4),
-                          Text(
-                            "As it appears on their ID or passport.",
-                            style: AppFont.reguler12.copyWith(color: Theme.of(context).hintColor),
-                          ),
-                        ],
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        context.pop();
-                      },
-                      child: Icon(
-                        Icons.close,
-                        size: 24,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                  ],
-                ),
-
-                widget.height(16),
-                Expanded(
-                  child: SingleChildScrollView(
+      child: CardGeneral(
+        margin: EdgeInsets.zero,
+        padding: EdgeInsets.all(16),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Visibility(
-                              visible: widget.passengerType != "INF",
-                              child: Row(mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  SizedBox(
-                                    width: context.w(0.25),
-                                    child: DropDownCustom(
-                                      listData:
-                                      (widget.passengerType == "ADT"
-                                          ? _adultTitleOptions
-                                          : _childTitleOptions)
-                                          .map(
-                                            (item) =>
-                                            DropdownItem<String>(
-                                              value: item,
-                                              child: Text(
-                                                item,
-                                                style: AppFont.reguler12
-                                                    .copyWith(
-                                                  color: Theme
-                                                      .of(context)
-                                                      .colorScheme
-                                                      .onSurface,
-                                                ),
-                                              ),
-                                            ),
-                                      )
-                                          .toList(),
-                                      hint: "Select title",
-                                      title: "Title ",
-                                      value: _title == "" ? null : _title,
-
-                                      onChange: (v) =>
-                                          setState(() => _title = v),
-                                    ),
-                                  ), widget.width(8)
-                                ],
-                              ),
-                            ),
-
-                            Expanded(
-                              child: InputText(
-                                title: "First Name",
-                                hintText: "e.g. John",
-                                controller: _firstNameController,
-                                textInputAction: TextInputAction.next,
-                                validator: (v) => (v == null || v.trim().isEmpty)
-                                    ? "First name is required"
-                                    : null,
-                              ),
-                            ),
-                          ],
+                        Text(widget.label, style: AppFont.medium16),
+                        widget.height(4),
+                        Text(
+                          "As it appears on their ID or passport.",
+                          style: AppFont.reguler12.copyWith(color: Theme.of(context).hintColor),
                         ),
-                        widget.height(12),
-                        InputText(
-                          title: "Last Name (optional)",
-                          hintText: "e.g. Doe",
-                          controller: _lastNameController,
-                          textInputAction: TextInputAction.next,
-                        ),
-                        widget.height(12),
-                        DropDownCustom(
-                          listData: ['M', 'F']
-                              .map(
-                                (item) => DropdownItem<String>(
-                                  value: item,
-                                  child: Text(
-                                    item == 'M' ? 'Male' : 'Female',
-                                    style: AppFont.reguler12.copyWith(
-                                      color: Theme.of(context).colorScheme.onSurface,
-                                    ),
-                                  ),
-                                ),
-                              )
-                              .toList(),
-                          hint: "Select gender",
-                          title: "Gender (optional)",
-                          value: (_gender == "" || _gender == null) ? null : _gender,
-
-                          onChange: (v) => setState(() => _gender = v),
-                        ),
-
-                        widget.height(12),
-                        _dateField(
-                          label: _birthDateRequired ? "Birth Date" : "Birth Date (optional)",
-                          hintText: "Select birth date",
-                          value: _birthDate,
-                          onTap: _pickBirthDate,
-                        ),
-                        Visibility(
-                          visible: widget.withNationality,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              widget.height(12),
-                              _nationalityField(),
-                              widget.height(12),
-
-                              DropDownCustom(
-                                listData: _documentTypeOptions
-                                    .map(
-                                      (item) =>
-                                      DropdownItem<String>(
-                                        value: item,
-                                        child: Text(
-                                          item,
-                                          style: AppFont.reguler12.copyWith(
-                                            color: Theme
-                                                .of(context)
-                                                .colorScheme
-                                                .onSurface,
-                                          ),
-                                        ),
-                                      ),
-                                )
-                                    .toList(),
-                                hint: "Select document type",
-                                title: "Document Type (optional)",
-                                value: _documentType == ""
-                                    ? null
-                                    : _documentType,
-
-                                onChange: (v) =>
-                                    setState(() => _documentType = v),
-                              ),
-
-                              widget.height(12),
-                              InputText(
-                                title: "Document Number (optional)",
-                                hintText: "e.g. 3171234567890001",
-                                controller: _documentNumberController,
-                                textInputAction: TextInputAction.next,
-                              ),
-                              widget.height(12),
-                              _dateField(
-                                label: "Document Expiry (optional)",
-                                hintText: "Select expiry date",
-                                value: _documentExpiredAt,
-                                onTap: _pickDocumentExpiry,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Visibility(
-                          visible: widget.passengerType == "INF",
-                          child: Column(
-                            children: [
-                              widget.height(12),
-                              Builder(
-                                builder: (context) {
-                                  final adultPassengers = widget.passangers
-                                      .whereType<PassengerInput>()
-                                      .where((e) => e.passengerType == "ADT")
-                                      .toList();
-
-                                  PassengerInput? selectedAdult;
-
-                                  if (_associatedAdultIndex != null &&
-                                      _associatedAdultIndex! >= 0 &&
-                                      _associatedAdultIndex! < widget.passangers.length) {
-                                    final passenger = widget.passangers[_associatedAdultIndex!];
-
-                                    if (passenger?.passengerType == "ADT") {
-                                      selectedAdult = passenger;
-                                    }
-                                  }
-
-                                  return DropDownCustom(
-                                    listData: adultPassengers.map((item) {
-                                      return DropdownItem<PassengerInput>(
-                                        value: item,
-                                        child: Text(
-                                          "${item.title ?? ''} ${item.firstName} ${item.lastName}",
-                                          style: AppFont.reguler12.copyWith(
-                                            color: Theme.of(context).colorScheme.onSurface,
-                                          ),
-                                        ),
-                                      );
-                                    }).toList(),
-                                    hint: "Select adult association",
-                                    title: "Adult Association",
-                                    value: selectedAdult,
-                                    onChange: (v) {
-                                      setState(() {
-                                        _associatedAdultIndex = widget.passangers.indexWhere(
-                                          (e) => identical(e, v),
-                                        );
-                                      });
-                                    },
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                        widget.height(24),
-                        PrimaryButton(title: "Save", onPressed: _onSave),
                       ],
                     ),
                   ),
+                  InkWell(
+                    onTap: () {
+                      context.pop();
+                    },
+                    child: Icon(
+                      Icons.close,
+                      size: 24,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                ],
+              ),
+
+              widget.height(16),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Visibility(
+                            visible: widget.passengerType != "INF",
+                            child: Row(mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(
+                                  width: context.w(0.25),
+                                  child: DropDownCustom(
+                                    listData:
+                                    (widget.passengerType == "ADT"
+                                        ? _adultTitleOptions
+                                        : _childTitleOptions)
+                                        .map(
+                                          (item) =>
+                                          DropdownItem<String>(
+                                            value: item,
+                                            child: Text(
+                                              item,
+                                              style: AppFont.reguler12
+                                                  .copyWith(
+                                                color: Theme
+                                                    .of(context)
+                                                    .colorScheme
+                                                    .onSurface,
+                                              ),
+                                            ),
+                                          ),
+                                    )
+                                        .toList(),
+                                    hint: "Select title",
+                                    title: "Title ",
+                                    value: _title == "" ? null : _title,
+                
+                                    onChange: (v) =>
+                                        setState(() => _title = v),
+                                  ),
+                                ), widget.width(8)
+                              ],
+                            ),
+                          ),
+                
+                          Expanded(
+                            child: InputText(
+                              title: "First Name",
+                              hintText: "e.g. John",
+                              controller: _firstNameController,
+                              textInputAction: TextInputAction.next,
+                              validator: (v) => (v == null || v.trim().isEmpty)
+                                  ? "First name is required"
+                                  : null,
+                            ),
+                          ),
+                        ],
+                      ),
+                      widget.height(12),
+                      InputText(
+                        title: "Last Name (optional)",
+                        hintText: "e.g. Doe",
+                        controller: _lastNameController,
+                        textInputAction: TextInputAction.next,
+                      ),
+                      widget.height(12),
+                      DropDownCustom(
+                        listData: ['M', 'F']
+                            .map(
+                              (item) => DropdownItem<String>(
+                                value: item,
+                                child: Text(
+                                  item == 'M' ? 'Male' : 'Female',
+                                  style: AppFont.reguler12.copyWith(
+                                    color: Theme.of(context).colorScheme.onSurface,
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                        hint: "Select gender",
+                        title: "Gender (optional)",
+                        value: (_gender == "" || _gender == null) ? null : _gender,
+                
+                        onChange: (v) => setState(() => _gender = v),
+                      ),
+                
+                      widget.height(12),
+                      _dateField(
+                        label: _birthDateRequired ? "Birth Date" : "Birth Date (optional)",
+                        hintText: "Select birth date",
+                        value: _birthDate,
+                        onTap: _pickBirthDate,
+                      ),
+                      Visibility(
+                        visible: widget.withNationality,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            widget.height(12),
+                            _nationalityField(),
+                            widget.height(12),
+                
+                            DropDownCustom(
+                              listData: _documentTypeOptions
+                                  .map(
+                                    (item) =>
+                                    DropdownItem<String>(
+                                      value: item,
+                                      child: Text(
+                                        item,
+                                        style: AppFont.reguler12.copyWith(
+                                          color: Theme
+                                              .of(context)
+                                              .colorScheme
+                                              .onSurface,
+                                        ),
+                                      ),
+                                    ),
+                              )
+                                  .toList(),
+                              hint: "Select document type",
+                              title: "Document Type (optional)",
+                              value: _documentType == ""
+                                  ? null
+                                  : _documentType,
+                
+                              onChange: (v) =>
+                                  setState(() => _documentType = v),
+                            ),
+                
+                            widget.height(12),
+                            InputText(
+                              title: "Document Number (optional)",
+                              hintText: "e.g. 3171234567890001",
+                              controller: _documentNumberController,
+                              textInputAction: TextInputAction.next,
+                            ),
+                            widget.height(12),
+                            _dateField(
+                              label: "Document Expiry (optional)",
+                              hintText: "Select expiry date",
+                              value: _documentExpiredAt,
+                              onTap: _pickDocumentExpiry,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Visibility(
+                        visible: widget.passengerType == "INF",
+                        child: Column(
+                          children: [
+                            widget.height(12),
+                            Builder(
+                              builder: (context) {
+                                final adultPassengers = widget.passangers
+                                    .whereType<PassengerInput>()
+                                    .where((e) => e.passengerType == "ADT")
+                                    .toList();
+                
+                                PassengerInput? selectedAdult;
+                
+                                if (_associatedAdultIndex != null &&
+                                    _associatedAdultIndex! >= 0 &&
+                                    _associatedAdultIndex! < widget.passangers.length) {
+                                  final passenger = widget.passangers[_associatedAdultIndex!];
+                
+                                  if (passenger?.passengerType == "ADT") {
+                                    selectedAdult = passenger;
+                                  }
+                                }
+                
+                                return DropDownCustom(
+                                  listData: adultPassengers.map((item) {
+                                    return DropdownItem<PassengerInput>(
+                                      value: item,
+                                      child: Text(
+                                        "${item.title ?? ''} ${item.firstName} ${item.lastName}",
+                                        style: AppFont.reguler12.copyWith(
+                                          color: Theme.of(context).colorScheme.onSurface,
+                                        ),
+                                      ),
+                                    );
+                                  }).toList(),
+                                  hint: "Select adult association",
+                                  title: "Adult Association",
+                                  value: selectedAdult,
+                                  onChange: (v) {
+                                    setState(() {
+                                      _associatedAdultIndex = widget.passangers.indexWhere(
+                                        (e) => identical(e, v),
+                                      );
+                                    });
+                                  },
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                      widget.height(24),
+                      PrimaryButton(title: "Save", onPressed: _onSave),
+                    ],
+                  ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

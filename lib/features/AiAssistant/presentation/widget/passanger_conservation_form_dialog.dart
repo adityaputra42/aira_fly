@@ -327,7 +327,7 @@ class _PassangerConservationFormDialogState extends State<PassangerConservationF
                 ),
 
                 widget.height(16),
-                Expanded(
+                Flexible(
                   child: SingleChildScrollView(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
