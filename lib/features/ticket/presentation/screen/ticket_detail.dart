@@ -208,11 +208,11 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                 total: pnr.totalAmount ?? 0,
                 currency: pnr.currency ?? 'IDR',
               ),
-              PrimaryButton(
-                title: "Print Ticket",
-                onPressed: () {},
-                margin: EdgeInsets.fromLTRB(16, 8, 16, 24),
-              ),
+              // PrimaryButton(
+              //   title: "Print Ticket",
+              //   onPressed: () {},
+              //   margin: EdgeInsets.fromLTRB(16, 8, 16, 24),
+              // ),
             ],
           );
         },
