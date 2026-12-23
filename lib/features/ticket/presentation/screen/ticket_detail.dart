@@ -1,9 +1,6 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pss_app/core/common/widget/empty.dart';
-import 'package:pss_app/core/common/widget/primary_button.dart';
 
 import '../../../../app/init_dependencies.dart';
 import '../../../../app/theme/theme.dart';
@@ -46,11 +43,16 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
     if (infant > 0) parts.add("$infant Infant");
     return parts.isEmpty ? '-' : parts.join(', ');
   }
-  String _passengerLabel(PassengerDetailEntity passenger ) {
 
-    final parts = [if (passenger.title != null) passenger.title, passenger.firstName, if (passenger.lastName != null) passenger.lastName];
+  String _passengerLabel(PassengerDetailEntity passenger) {
+    final parts = [
+      if (passenger.title != null) passenger.title,
+      passenger.firstName,
+      if (passenger.lastName != null) passenger.lastName,
+    ];
     return parts.whereType<String>().join(' ');
   }
+
   String? _seatsLabel(PnrDetailEntity pnr, int? segmentId) {
     if (segmentId == null) return null;
     final seats = pnr.seats
@@ -150,17 +152,15 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(pnr.contactName??"", style: AppFont.medium14),
+                      Text(pnr.contactName ?? "", style: AppFont.medium14),
                       widget.height(4),
                       if (pnr.contactEmail != null)
                         Text(
-                          pnr.contactEmail??'',
-                          style: AppFont.reguler12.copyWith(
-                            color: Theme.of(context).hintColor,
-                          ),
+                          pnr.contactEmail ?? '',
+                          style: AppFont.reguler12.copyWith(color: Theme.of(context).hintColor),
                         ),
                       Text(
-                        pnr.contactPhone??'',
+                        pnr.contactPhone ?? '',
                         style: AppFont.reguler12.copyWith(color: Theme.of(context).hintColor),
                       ),
                     ],
@@ -181,17 +181,15 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     children: [
-                      for (var i = 0; i < pnr.passengers .length; i++)
+                      for (var i = 0; i < pnr.passengers.length; i++)
                         Padding(
-                          padding: EdgeInsets.only(
-                            bottom: i == pnr.passengers.length - 1 ? 0 : 8,
-                          ),
+                          padding: EdgeInsets.only(bottom: i == pnr.passengers.length - 1 ? 0 : 8),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(_passengerLabel(pnr.passengers[i]), style: AppFont.reguler14),
                               Text(
-                                pnr.passengers[i].passengerType??"",
+                                pnr.passengers[i].passengerType ?? "",
                                 style: AppFont.reguler12.copyWith(
                                   color: Theme.of(context).hintColor,
                                 ),
